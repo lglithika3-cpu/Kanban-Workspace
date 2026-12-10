@@ -20,7 +20,6 @@ for tracking tasks, priorities and due dates.
 
 - HTML5
 - CSS3
-- JavaScript
 - CSS Grid
 - Flexbox
 - Google Fonts
@@ -44,7 +43,6 @@ TaskFlow/
 │
 ├── index.html
 ├── style.css
-├── script.js
 └── README.md
 
 ## How to Run the Project
@@ -80,4 +78,4 @@ Week 1: Kanban Board Layout with HTML & CSS
 
 Lithika L G
 
-SkillMe Web Development Internship – 2026
+SkillMe – 2026
