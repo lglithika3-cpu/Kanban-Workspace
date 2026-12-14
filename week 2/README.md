@@ -89,9 +89,5 @@ Kanban-Workspace/
 ## Author
 
 Lithika L G
-
-<<<<<<< HEAD
 SkillMe – 2026
-=======
-SkillMe – 2026
->>>>>>> 0c99dcd (Complete Week 2 JavaScript functionality)
+(Complete Week 2 JavaScript functionality)
