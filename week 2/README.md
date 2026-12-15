@@ -1,6 +1,6 @@
 # Kanban Workspace – Smart Task Management
 
-A modern and responsive Kanban task management workspace developed as part of the SkillMe Web Development Internship.
+A modern and responsive Kanban task management workspace developed as part of the SkillMe Full Stack Engineer Internship.
 
 ## Project Overview
 
@@ -10,16 +10,13 @@ Kanban Workspace helps users organize, manage and track tasks efficiently using 
 - In Progress
 - Done
 
-The application allows users to add new tasks, move tasks between columns, delete completed or unnecessary tasks, and manage priorities dynamically using JavaScript.
+The application allows users to add new tasks, move tasks between columns, edit task titles, delete tasks and manage priorities dynamically using JavaScript.
 
 ## Technologies Used
 
 - HTML5
 - CSS3
-<<<<<<< HEAD
-=======
 - JavaScript (ES6)
->>>>>>> 0c99dcd (Complete Week 2 JavaScript functionality)
 - CSS Grid
 - Flexbox
 - Google Fonts
@@ -42,27 +39,29 @@ The application allows users to add new tasks, move tasks between columns, delet
 12. Dynamic rendering of task cards.
 13. Event delegation for task actions.
 14. Double-click to edit task titles.
-15. Responsive mobile and desktop design.
+15. Responsive mobile and desktop layout.
 
 ## Project Structure
 
 ```text
 Kanban-Workspace/
 │
-├── index.html
-├── style.css
-└── README.md
+└── week 2/
+    ├── index.html
+    ├── style.css
+    ├── script.js
+    └── README.md
 ```
 
 ## How to Run the Project
 
-1. Clone or download this repository.
-2. Open the Kanban Workspace folder in VS Code.
-3. Open `index.html` in your browser.
+1. Clone or download the repository.
+2. Open the `week 2` folder in Visual Studio Code.
+3. Open `index.html` in your browser or use the Live Server extension.
 4. Enter a task title in the Add Task form.
 5. Select the required priority.
 6. Click Add Task to create a new task.
-7. Use Move Back and Move Forward to change task status.
+7. Use Move Left and Move Right to change task status.
 8. Click Delete to remove a task after confirmation.
 9. Double-click a task title to edit it.
 
@@ -70,13 +69,22 @@ Kanban-Workspace/
 
 **Organization:** SkillMe
 
-**Domain:** Web Development
+**Domain:** Full Stack Engineer – Web Development
 
 **Project:** Kanban Workspace – Smart Task Management
 
 **Week 1:** Kanban Board Layout with HTML & CSS
 
 **Week 2:** Add, Move & Delete Tasks with JavaScript
+
+## Performance and Quality Testing
+
+Google Chrome Lighthouse results:
+
+- Performance: 100/100
+- Accessibility: 96/100
+- Best Practices: 96/100
+- SEO: 100/100
 
 ## Future Enhancements
 
@@ -89,5 +97,5 @@ Kanban-Workspace/
 ## Author
 
 Lithika L G
-SkillMe – 2026
-(Complete Week 2 JavaScript functionality)
+
+SkillMe Full Stack Engineer Internship – 2026
