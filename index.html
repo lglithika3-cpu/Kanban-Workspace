@@ -1,274 +1,166 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TaskFlow - A modern Kanban workspace to organize and track tasks.">
-
+    <meta name="description" content="Kanban Workspace - Organize, manage and track your tasks efficiently.">
     <title>Kanban Workspace | Smart Task Management</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-
 <body>
-
-    <header class="header">
-        <a href="#" class="logo">
-            <span class="logo-icon">✓</span>
-            <span class="logo-text">KANBAN WORKSPACE</span>
-        </a>
-
-        <div class="header-right">
-            <span class="welcome-user">Welcome, Lithika!</span>
-            <div class="avatar">L G</div>
-        </div>
-    </header>
-
-    <main class="container">
-
-        <section class="Welcome">
-            <div>
-                <span class="eyebrow">PRODUCTIVITY SPACE</span>
-                <h1>Your Work, Organized.</h1>
-                <p>Plan your tasks, track your progress and achieve your goals.</p>
+    <div class="app-container">
+        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <header class="top-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">K</div>
+                <div>
+                    <h1>Kanban Workspace</h1>
+                    <p>Smart Task Management</p>
+                </div>
             </div>
-
-            <div class="board-label">
-                <span>✦</span> My Workspace
+            <div class="profile">
+                <div class="profile-avatar" aria-hidden="true">LG</div>
+                <div class="profile-info">
+                    <strong>Lithika L G</strong><br>
+                    <span>Workspace Member</span>
+                </div>
             </div>
-        </section>
+        </header>
 
-        <section class="stats-container">
-
-            <article class="stat-card total-stat">
-                <div class="stat-icon">▤</div>
+        <main id="main-content">
+            <section class="welcome-section">
                 <div>
-                    <p>Total Tasks</p>
-                    <h2 id="total-count">06</h2>
+                    <span class="welcome-label">YOUR WORKSPACE</span>
+                    <h2>Welcome, Lithika! <span aria-hidden="true">✦</span></h2>
+                    <p>Plan your work, organize your priorities and achieve your goals.</p>
                 </div>
-            </article>
-
-            <article class="stat-card todo-stat">
-                <div class="stat-icon">◷</div>
-                <div>
-                    <p>To Do</p>
-                    <h2 id="todo-count">02</h2>
+                <div class="date-card">
+                    <div class="date-icon" aria-hidden="true">◷</div>
+                    <div>
+                        <strong id="currentDate"></strong><br>
+                        <span>Make today productive</span>
+                    </div>
                 </div>
-            </article>
+            </section>
 
-            <article class="stat-card progress-stat">
-                <div class="stat-icon">⚡</div>
-                <div>
-                    <p>In Progress</p>
-                    <h2 id="progress-count">02</h2>
+            <section class="task-overview" aria-labelledby="taskSummaryHeading">
+                <h2 class="visually-hidden" id="taskSummaryHeading">Task summary</h2>
+                <div class="overview-card total-card">
+                    <h3>Total Tasks</h3>
+                    <p id="summaryTotalCount">0</p>
                 </div>
-            </article>
-
-            <article class="stat-card done-stat">
-                <div class="stat-icon">✓</div>
-                <div>
-                    <p>Completed</p>
-                    <h2 id="done-count">02</h2>
+                <div class="overview-card todo-card">
+                    <h3>To Do</h3>
+                    <p id="summaryTodoCount">0</p>
                 </div>
-            </article>
-
-        </section>
-
-        <section class="add-task-section">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Create a Task</h2>
-                    <p>Add a new task to your workspace.</p>
+                <div class="overview-card doing-card">
+                    <h3>In Progress</h3>
+                    <p id="summaryDoingCount">0</p>
                 </div>
-                <span class="plus-icon">＋</span>
-            </div>
+                <div class="overview-card done-card">
+                    <h3>Done</h3>
+                    <p id="summaryDoneCount">0</p>
+                </div>
+            </section>
 
-            <form id="task-form" class="add-task-form">
-
-                <input
-                    type="text"
-                    id="task-title"
-                    placeholder="What needs to be done?"
-                    maxlength="80"
-                    required
-                >
-
-                <select id="task-priority" required>
-                    <option value="Medium">Medium Priority</option>
-                    <option value="High">High Priority</option>
-                    <option value="Low">Low Priority</option>
-                </select>
-
-                <input
-                    type="date"
-                    id="task-date"
-                    aria-label="Task due date"
-                    required
-                >
-
-                <button type="submit" class="add-button">
-                    + Add Task
-                </button>
-
-            </form>
-
-        </section>
-
-        <section class="board-section">
-
-            <div class="board-heading">
-                <div>
-                    <h2>My Kanban Board</h2>
-                    <p>Keep everything moving forward.</p>
+            <section class="workspace-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">PROJECT MANAGEMENT</span>
+                        <h2>My Task Board</h2>
+                        <p>Keep your tasks organized at every stage.</p>
+                    </div>
+                    <div class="task-summary">
+                        <span class="summary-dot" aria-hidden="true"></span>
+                        <span id="totalTasks">0 Total Tasks</span>
+                    </div>
                 </div>
 
-                <span class="board-status">● Board Active</span>
-            </div>
-
-            <div class="kanban-board">
-
-                <section class="column todo-column">
-
-                    <div class="column-header">
-                        <div class="column-title">
-                            <span class="column-indicator"></span>
-                            <h3>To Do</h3>
+                <form id="taskForm" class="task-form">
+                    <div class="form-heading">
+                        <div class="form-icon" aria-hidden="true">＋</div>
+                        <div>
+                            <h3>Create a New Task</h3>
+                            <p>Add a task to your workspace.</p>
                         </div>
-                        <span class="count" id="todo-card-count">2</span>
+                    </div>
+                    <div class="form-controls">
+                        <div class="input-group task-input-group">
+                            <label for="taskTitle">Task Title</label>
+                            <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="100" required>
+                        </div>
+                        <div class="input-group priority-group">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="add-button">
+                            <span aria-hidden="true">＋</span> Add Task
+                        </button>
+                    </div>
+                </form>
+
+                <div class="board-header">
+                    <div>
+                        <h3>Task Overview</h3>
+                        <p>Monitor your progress from start to completion.</p>
+                    </div>
+                </div>
+
+                <section class="kanban-board" id="kanbanBoard" aria-labelledby="boardHeading">
+                    <h3 class="visually-hidden" id="boardHeading">Task board</h3>
+                    <div class="kanban-column todo-column">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-indicator todo-indicator" aria-hidden="true"></span>
+                                <h4 tabindex="-1">To Do</h4>
+                            </div>
+                            <span class="task-count" id="todoCount">0</span>
+                        </div>
+                        <p class="column-description">Tasks waiting to be started</p>
+                        <div class="task-list" id="todoList"></div>
                     </div>
 
-                    <div class="task-list" id="todo-list">
+                    <div class="kanban-column doing-column">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-indicator doing-indicator" aria-hidden="true"></span>
+                                <h4 tabindex="-1">In Progress</h4>
+                            </div>
+                            <span class="task-count" id="doingCount">0</span>
+                        </div>
+                        <p class="column-description">Tasks currently in progress</p>
+                        <div class="task-list" id="doingList"></div>
+                    </div>
 
-                        <article class="task-card">
-                            <span class="priority priority-high">High</span>
-                            <h4>Design Homepage</h4>
-                            <p>Create an attractive homepage using HTML and CSS.</p>
-                            <div class="task-footer">
-                                <span>◷ Dec 12, 2026</span>
-                                <span>TASK 01</span>
+                    <div class="kanban-column done-column">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-indicator done-indicator" aria-hidden="true"></span>
+                                <h4 tabindex="-1">Done</h4>
                             </div>
-                            <div class="task-actions">
-                                <button class="edit-btn" type="button">Edit</button>
-                                <button class="delete-btn" type="button">Delete</button>
-                            </div>
-                        </article>
-
-                        <article class="task-card">
-                            <span class="priority priority-medium">Medium</span>
-                            <h4>Study CSS Grid</h4>
-                            <p>Learn CSS Grid and responsive layouts.</p>
-                            <div class="task-footer">
-                                <span>◷ Dec 14, 2026</span>
-                                <span>TASK 02</span>
-                            </div>
-                            <div class="task-actions">
-                                <button class="edit-btn" type="button">Edit</button>
-                                <button class="delete-btn" type="button">Delete</button>
-                            </div>
-                        </article>
-
+                            <span class="task-count" id="doneCount">0</span>
+                        </div>
+                        <p class="column-description">Successfully completed tasks</p>
+                        <div class="task-list" id="doneList"></div>
                     </div>
                 </section>
-                
-                <section class="column progress-column">
-
-                    <div class="column-header">
-                        <div class="column-title">
-                            <span class="column-indicator"></span>
-                            <h3>In Progress</h3>
-                        </div>
-                        <span class="count" id="progress-card-count">2</span>
-                    </div>
-
-                    <div class="task-list" id="progress-list">
-
-                        <article class="task-card">
-                            <span class="priority priority-high">High</span>
-                            <h4>Build Navigation Bar</h4>
-                            <p>Create a responsive navigation menu.</p>
-                            <div class="task-footer">
-                                <span>◷ Dec 13, 2026</span>
-                                <span>TASK 03</span>
-                            </div>
-                            <div class="task-actions">
-                                <button class="edit-btn" type="button">Edit</button>
-                                <button class="delete-btn" type="button">Delete</button>
-                            </div>
-                        </article>
-
-                        <article class="task-card">
-                            <span class="priority priority-low">Low</span>
-                            <h4>Choose Color Palette</h4>
-                            <p>Select suitable colours for the website.</p>
-                            <div class="task-footer">
-                                <span>◷ Dec 16, 2026</span>
-                                <span>TASK 04</span>
-                            </div>
-                            <div class="task-actions">
-                                <button class="edit-btn" type="button">Edit</button>
-                                <button class="delete-btn" type="button">Delete</button>
-                            </div>
-                        </article>
-
-                    </div>
-                </section>
-
-                <section class="column done-column">
-
-                    <div class="column-header">
-                        <div class="column-title">
-                            <span class="column-indicator"></span>
-                            <h3>Done</h3>
-                        </div>
-                        <span class="count" id="done-card-count">2</span>
-                    </div>
-
-                    <div class="task-list" id="done-list">
-
-                        <article class="task-card">
-                            <span class="priority priority-medium">Medium</span>
-                            <h4>Create Project Folder</h4>
-                            <p>Set up HTML, CSS and JavaScript files.</p>
-                            <div class="task-footer">
-                                <span>◷ Dec 09, 2026</span>
-                                <span>TASK 05</span>
-                            </div>
-                            <div class="task-actions">
-                                <button class="edit-btn" type="button">Edit</button>
-                                <button class="delete-btn" type="button">Delete</button>
-                            </div>
-                        </article>
-
-                        <article class="task-card">
-                            <span class="priority priority-low">Low</span>
-                            <h4>Research Kanban Boards</h4>
-                            <p>Understand the Kanban workflow.</p>
-                            <div class="task-footer">
-                                <span>◷ Dec 10, 2026</span>
-                                <span>TASK 06</span>
-                            </div>
-                            <div class="task-actions">
-                                <button class="edit-btn" type="button">Edit</button>
-                                <button class="delete-btn" type="button">Delete</button>
-                            </div>
-                        </article>
-
-                    </div>
-                </section>
-
-            </div>
-        </section>
+                <p class="visually-hidden" id="taskAnnouncements" role="status" aria-atomic="true"></p>
+            </section>
+        </main>
 
         <footer class="footer">
-            <p>Made with <span>♥</span> by KanbanWorkspace</p>
-            <p>SkillMe · 2026</p>
+            <p>© 2026 Kanban Workspace. All rights reserved.</p>
+            <span>Plan · Organize · Achieve</span>
         </footer>
-
-    </main>
-
+    </div>
 </body>
 </html>
