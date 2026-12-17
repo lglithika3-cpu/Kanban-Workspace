@@ -4,163 +4,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kanban Workspace - Organize, manage and track your tasks efficiently.">
+    <meta name="description" content="Kanban Workspace - Smart Task Management">
     <title>Kanban Workspace | Smart Task Management</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 <body>
     <div class="app-container">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-        <header class="top-header">
+        <a class="skip-link" href="#main">Skip to main content</a>
+        <header class="app-header">
             <div class="brand">
-                <div class="brand-icon" aria-hidden="true">K</div>
+                <div class="brand-logo" aria-hidden="true">K</div>
                 <div>
-                    <h1>Kanban Workspace</h1>
+                    <h1>KANBAN WORKSPACE</h1>
                     <p>Smart Task Management</p>
                 </div>
             </div>
             <div class="profile">
-                <div class="profile-avatar" aria-hidden="true">LG</div>
-                <div class="profile-info">
-                    <strong>Lithika L G</strong><br>
+                <div class="avatar" aria-hidden="true">LG</div>
+                <div>
+                    <strong>Welcome, Lithika!</strong>
                     <span>Workspace Member</span>
                 </div>
             </div>
         </header>
 
-        <main id="main-content">
+        <main id="main">
             <section class="welcome-section">
                 <div>
-                    <span class="welcome-label">YOUR WORKSPACE</span>
-                    <h2>Welcome, Lithika! <span aria-hidden="true">✦</span></h2>
-                    <p>Plan your work, organize your priorities and achieve your goals.</p>
+                    <p class="eyebrow">YOUR PRODUCTIVITY SPACE</p>
+                    <h2>Manage your work efficiently.</h2>
+                    <p>Organize tasks, track progress and achieve your goals.</p>
                 </div>
-                <div class="date-card">
-                    <div class="date-icon" aria-hidden="true">◷</div>
-                    <div>
-                        <strong id="currentDate"></strong><br>
-                        <span>Make today productive</span>
-                    </div>
-                </div>
+                <div class="date-display" id="currentDate"></div>
             </section>
 
-            <section class="task-overview" aria-labelledby="taskSummaryHeading">
-                <h2 class="visually-hidden" id="taskSummaryHeading">Task summary</h2>
-                <div class="overview-card total-card">
-                    <h3>Total Tasks</h3>
-                    <p id="summaryTotalCount">0</p>
-                </div>
-                <div class="overview-card todo-card">
-                    <h3>To Do</h3>
-                    <p id="summaryTodoCount">0</p>
-                </div>
-                <div class="overview-card doing-card">
-                    <h3>In Progress</h3>
-                    <p id="summaryDoingCount">0</p>
-                </div>
-                <div class="overview-card done-card">
-                    <h3>Done</h3>
-                    <p id="summaryDoneCount">0</p>
-                </div>
-            </section>
-
-            <section class="workspace-section">
-                <div class="section-heading">
-                    <div>
-                        <span class="section-label">PROJECT MANAGEMENT</span>
-                        <h2>My Task Board</h2>
-                        <p>Keep your tasks organized at every stage.</p>
-                    </div>
-                    <div class="task-summary">
-                        <span class="summary-dot" aria-hidden="true"></span>
-                        <span id="totalTasks">0 Total Tasks</span>
-                    </div>
-                </div>
-
+            <section class="toolbar" aria-labelledby="toolbarHeading">
+                <h2 class="visually-hidden" id="toolbarHeading">Task controls</h2>
                 <form id="taskForm" class="task-form">
-                    <div class="form-heading">
-                        <div class="form-icon" aria-hidden="true">＋</div>
-                        <div>
-                            <h3>Create a New Task</h3>
-                            <p>Add a task to your workspace.</p>
-                        </div>
+                    <div class="task-input-group">
+                        <label for="taskTitle">Task title</label>
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="Enter a new task..."
+                            maxlength="100"
+                            required
+                        >
                     </div>
-                    <div class="form-controls">
-                        <div class="input-group task-input-group">
-                            <label for="taskTitle">Task Title</label>
-                            <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="100" required>
-                        </div>
-                        <div class="input-group priority-group">
-                            <label for="taskPriority">Priority</label>
-                            <select id="taskPriority">
-                                <option value="low">Low Priority</option>
-                                <option value="medium" selected>Medium Priority</option>
-                                <option value="high">High Priority</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="add-button">
-                            <span aria-hidden="true">＋</span> Add Task
-                        </button>
+
+                    <div class="priority-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
                     </div>
+
+                    <button type="submit" class="add-button">
+                        <span aria-hidden="true">+</span> Add Task
+                    </button>
                 </form>
 
-                <div class="board-header">
-                    <div>
-                        <h3>Task Overview</h3>
-                        <p>Monitor your progress from start to completion.</p>
+                <div class="tools-row">
+                    <div class="search-group">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <label class="visually-hidden" for="searchInput">Search tasks by title</label>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search tasks..."
+                        >
                     </div>
+
+                    <div class="priority-filter-group">
+                        <label class="visually-hidden" for="priorityFilter">Filter by priority</label>
+                        <select id="priorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="importButton" class="import-button">
+                        <span aria-hidden="true">↓</span>
+                        <span class="button-label">Import Sample Tasks</span>
+                    </button>
+
+                    <button type="button" id="clearBoardButton" class="clear-button">
+                        Clear Board
+                    </button>
                 </div>
 
-                <section class="kanban-board" id="kanbanBoard" aria-labelledby="boardHeading">
-                    <h3 class="visually-hidden" id="boardHeading">Task board</h3>
-                    <div class="kanban-column todo-column">
-                        <div class="column-header">
-                            <div class="column-title">
-                                <span class="column-indicator todo-indicator" aria-hidden="true"></span>
-                                <h4 tabindex="-1">To Do</h4>
-                            </div>
-                            <span class="task-count" id="todoCount">0</span>
-                        </div>
-                        <p class="column-description">Tasks waiting to be started</p>
-                        <div class="task-list" id="todoList"></div>
-                    </div>
+                <p id="statusMessage" class="status-message" role="status"></p>
+            </section>
 
-                    <div class="kanban-column doing-column">
-                        <div class="column-header">
-                            <div class="column-title">
-                                <span class="column-indicator doing-indicator" aria-hidden="true"></span>
-                                <h4 tabindex="-1">In Progress</h4>
-                            </div>
-                            <span class="task-count" id="doingCount">0</span>
-                        </div>
-                        <p class="column-description">Tasks currently in progress</p>
-                        <div class="task-list" id="doingList"></div>
-                    </div>
+            <section class="summary-section" aria-labelledby="summaryHeading">
+                <h2 class="visually-hidden" id="summaryHeading">Task summary</h2>
+                <div>
+                    <h3>Total Tasks</h3>
+                    <strong id="totalTasks">0</strong>
+                </div>
+                <div>
+                    <h3>To Do</h3>
+                    <strong id="todoCount">0</strong>
+                </div>
+                <div>
+                    <h3>In Progress</h3>
+                    <strong id="doingCount">0</strong>
+                </div>
+                <div>
+                    <h3>Done</h3>
+                    <strong id="doneCount">0</strong>
+                </div>
+            </section>
 
-                    <div class="kanban-column done-column">
-                        <div class="column-header">
-                            <div class="column-title">
-                                <span class="column-indicator done-indicator" aria-hidden="true"></span>
-                                <h4 tabindex="-1">Done</h4>
-                            </div>
-                            <span class="task-count" id="doneCount">0</span>
+            <section class="kanban-board" id="kanbanBoard" aria-labelledby="boardHeading">
+                <h2 class="visually-hidden" id="boardHeading">Task board</h2>
+                <div class="kanban-column todo-column">
+                    <div class="column-header">
+                        <div>
+                            <span class="column-dot todo-dot"></span>
+                            <h3>To Do</h3>
                         </div>
-                        <p class="column-description">Successfully completed tasks</p>
-                        <div class="task-list" id="doneList"></div>
+                        <span class="column-count" id="todoColumnCount">0</span>
                     </div>
-                </section>
-                <p class="visually-hidden" id="taskAnnouncements" role="status" aria-atomic="true"></p>
+                    <div class="task-list" id="todoList"></div>
+                </div>
+
+                <div class="kanban-column doing-column">
+                    <div class="column-header">
+                        <div>
+                            <span class="column-dot doing-dot"></span>
+                            <h3>In Progress</h3>
+                        </div>
+                        <span class="column-count" id="doingColumnCount">0</span>
+                    </div>
+                    <div class="task-list" id="doingList"></div>
+                </div>
+
+                <div class="kanban-column done-column">
+                    <div class="column-header">
+                        <div>
+                            <span class="column-dot done-dot"></span>
+                            <h3>Done</h3>
+                        </div>
+                        <span class="column-count" id="doneColumnCount">0</span>
+                    </div>
+                    <div class="task-list" id="doneList"></div>
+                </div>
             </section>
         </main>
 
-        <footer class="footer">
-            <p>© 2026 Kanban Workspace. All rights reserved.</p>
-            <span>Plan · Organize · Achieve</span>
+        <footer>
+            <p>© 2026 Kanban Workspace. Organize better. Achieve more.</p>
         </footer>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

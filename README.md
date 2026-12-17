@@ -1,97 +1,124 @@
-# Kanban Workspace – Smart Task Management
+# Kanban Workspace - Smart Task Management
 
-A modern and responsive Kanban task management workspace developed as part of the SkillMe Web Development Internship.
+A responsive Kanban task management workspace developed as part of the SkillMe Web Development Internship.
 
 ## Project Overview
 
-Kanban Workspace helps users organize, manage and track tasks efficiently using a Kanban board with three columns:
+The project uses a three-column Kanban board to organize work:
 
 - To Do
 - In Progress
 - Done
 
-The application allows users to add new tasks, move tasks between columns, delete completed or unnecessary tasks, and manage priorities dynamically using JavaScript.
+The current Week 3 implementation supports task creation, editing, moving, deletion, persistence, sample-task importing, live search, priority filtering, and keyboard-friendly interactions.
 
 ## Technologies Used
 
 - HTML5
 - CSS3
-<<<<<<< HEAD
-=======
 - JavaScript (ES6)
->>>>>>> 0c99dcd (Complete Week 2 JavaScript functionality)
-- CSS Grid
-- Flexbox
-- Google Fonts
+- CSS Grid and Flexbox
 - DOM Manipulation
-- Event Delegation
+- Web Storage API
+- Fetch API
+- JSONPlaceholder API
 
 ## Features
 
-1. Modern and professional dashboard UI.
-2. Three Kanban task columns.
-3. Dynamically generated task cards using JavaScript.
-4. JavaScript task array as the single source of truth.
-5. High, Medium and Low priority labels.
-6. Add new tasks without refreshing the page.
-7. Input validation to prevent empty task titles.
-8. Move tasks forward between columns.
-9. Move tasks backward between columns.
-10. Delete tasks with confirmation.
-11. Automatic task count updates.
-12. Dynamic rendering of task cards.
-13. Event delegation for task actions.
-14. Double-click to edit task titles.
-15. Responsive mobile and desktop design.
+### Week 1
+
+- Professional responsive dashboard layout
+- Three Kanban columns
+- Summary cards
+- Desktop, tablet, and mobile styles
+
+### Week 2
+
+- Add tasks with a title and priority
+- Move tasks between columns
+- Edit task titles
+- Delete tasks with confirmation
+- Dynamic task counts
+- Accessible task controls supporting keyboard and mouse interaction
+
+### Week 3
+
+- Save tasks with `localStorage`
+- Restore tasks automatically after a page refresh
+- Safely handle missing or invalid stored data
+- Import five professional sample tasks from JSONPlaceholder
+- Use the API's `completed` value to place imported tasks in To Do or Done
+- Show an Importing state while sample tasks load
+- Show a friendly message when import or storage operations fail
+- Filter visible tasks live by title
+- Filter tasks by priority
+- Clear the entire board with confirmation
+- Maintain task counts and empty-column states
+- Migrate older saved sample-task names to the latest professional names
 
 ## Project Structure
 
 ```text
 Kanban-Workspace/
-│
-├── index.html
-├── style.css
-└── README.md
+├── week 2/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+└── week 3/
+    ├── index.html
+    ├── style.css
+    ├── script.js
+    └── README.md
 ```
 
 ## How to Run the Project
 
 1. Clone or download this repository.
-2. Open the Kanban Workspace folder in VS Code.
-3. Open `index.html` in your browser.
-4. Enter a task title in the Add Task form.
-5. Select the required priority.
-6. Click Add Task to create a new task.
-7. Use Move Back and Move Forward to change task status.
-8. Click Delete to remove a task after confirmation.
-9. Double-click a task title to edit it.
+2. Open the repository in Visual Studio Code.
+3. Open the `week 3` folder.
+4. Launch `index.html` using the Live Server extension.
+5. Test the application in your browser.
+6. Add a task title and select a priority.
+7. Use Edit, Move, or Delete to manage the task.
+8. Enter text in Search tasks to filter by title.
+9. Select a priority to filter the board.
+10. Use Import Sample Tasks to load five starter tasks.
+11. Refresh the page to verify local task persistence.
+
+## localStorage
+
+The application stores tasks under the key:
+
+```text
+kanbanWorkspaceTasks
+```
+
+Changes are saved as a JSON string. A missing, malformed, or invalid saved value is handled safely and does not prevent the board from loading.
+
+## API Import
+
+The import function fetches five starter items from:
+
+```text
+https://jsonplaceholder.typicode.com/todos?_limit=5
+```
+
+Imported cards use the project's professional sample names and priorities. The API `completed` field determines their starting column:
+
+- `completed: true` - Done
+- `completed: false` - To Do
 
 ## Internship Details
 
-**Organization:** SkillMe
-
-**Domain:** Web Development
-
-**Project:** Kanban Workspace – Smart Task Management
-
-**Week 1:** Kanban Board Layout with HTML & CSS
-
-**Week 2:** Add, Move & Delete Tasks with JavaScript
-
-## Future Enhancements
-
-- Save tasks using LocalStorage.
-- Import starter task data.
-- Drag-and-drop task management.
-- Persistent task storage after refreshing the page.
-- Further UI and usability improvements.
+- Organization: SkillMe
+- Domain: Web Development
+- Project: Kanban Workspace - Smart Task Management
+- Week 1: Kanban Board Layout with HTML and CSS
+- Week 2: Add, Move, and Delete Tasks with JavaScript
+- Week 3: Persistence, API Import, Search, and Filtering
 
 ## Author
 
 Lithika L G
 
-<<<<<<< HEAD
-SkillMe – 2026
-=======
-SkillMe – 2026
->>>>>>> 0c99dcd (Complete Week 2 JavaScript functionality)
+SkillMe - 2026
