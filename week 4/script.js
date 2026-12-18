@@ -5,6 +5,45 @@ const defaultTasks = [];
 let tasks = loadTasks();
 let searchTerm = "";
 let isImporting = false;
+let importCursor = 0;
+
+const sampleTaskPool = [
+    { title: "Design the mobile dashboard", priority: "high" },
+    { title: "Review homepage accessibility", priority: "medium" },
+    { title: "Prepare sprint planning notes", priority: "medium" },
+    { title: "Create user onboarding wireframes", priority: "high" },
+    { title: "Update project documentation", priority: "low" },
+    { title: "Test checkout flow", priority: "high" },
+    { title: "Organize weekly team meeting", priority: "low" },
+    { title: "Optimize image loading", priority: "medium" },
+    { title: "Fix mobile navigation issue", priority: "high" },
+    { title: "Write database migration plan", priority: "medium" },
+    { title: "Review pull request feedback", priority: "medium" },
+    { title: "Build email notification template", priority: "low" },
+    { title: "Audit third-party dependencies", priority: "medium" },
+    { title: "Set up analytics events", priority: "low" },
+    { title: "Improve search suggestions", priority: "medium" },
+    { title: "Create component usage guide", priority: "low" },
+    { title: "Validate form error messages", priority: "high" },
+    { title: "Plan customer interview session", priority: "medium" },
+    { title: "Reduce API response time", priority: "high" },
+    { title: "Publish release notes", priority: "low" },
+    { title: "Clean unused CSS styles", priority: "low" },
+    { title: "Add task keyboard shortcuts", priority: "medium" },
+    { title: "Configure production environment", priority: "high" },
+    { title: "Update landing page copy", priority: "medium" },
+    { title: "Run cross-browser compatibility test", priority: "high" },
+    { title: "Back up workspace settings", priority: "low" },
+    { title: "Refine drag-and-drop feedback", priority: "medium" },
+    { title: "Create reusable status badges", priority: "low" },
+    { title: "Review monthly project progress", priority: "medium" },
+    { title: "Prepare stakeholder presentation", priority: "high" },
+    { title: "Complete welcome screen review", priority: "medium" },
+    { title: "Finalize responsive card layout", priority: "medium" },
+    { title: "Confirm task persistence behavior", priority: "high" },
+    { title: "Complete keyboard navigation test", priority: "medium" },
+    { title: "Finish project deployment checklist", priority: "high" }
+];
 
 const statuses = ["todo", "doing", "done"];
 const statusNames = {
@@ -456,55 +495,71 @@ importTasksButton.addEventListener("click", async function() {
 
     isImporting = true;
     importTasksButton.disabled = true;
-    importTasksButton.textContent = "Importing...";
-    importMessage.textContent = "Please wait while sample tasks are being imported.";
+    importTasksButton.textContent = "Preparing tasks...";
+    importMessage.textContent = "Creating a fresh set of realistic tasks.";
     importMessage.className = "import-message is-loading";
 
-    try {
-        const response = await fetch(
-            "https://jsonplaceholder.typicode.com/todos?_limit=5"
-        );
+    await new Promise(resolve => window.setTimeout(resolve, 350));
 
-        if (!response.ok) {
-            throw new Error(`Request failed with status ${response.status}`);
+    const existingTitles = new Set(
+        tasks.map(task => task.title.toLowerCase())
+    );
+    const availableTasks = sampleTaskPool.filter(
+        task => !existingTitles.has(task.title.toLowerCase())
+    );
+
+    if (availableTasks.length < 6) {
+        existingTitles.clear();
+        importCursor = (importCursor + 6) % sampleTaskPool.length;
+    }
+
+    const reusableTasks = sampleTaskPool.filter(
+        task => !existingTitles.has(task.title.toLowerCase())
+    );
+    const batch = [];
+
+    for (let offset = 0; offset < reusableTasks.length && batch.length < 6; offset++) {
+        const position = (importCursor + offset) % reusableTasks.length;
+        if (!batch.some(task => task.title === reusableTasks[position].title)) {
+            batch.push(reusableTasks[position]);
         }
+    }
 
-        const sampleTasks = await response.json();
-
-        if (!Array.isArray(sampleTasks) || sampleTasks.length === 0) {
-            throw new Error("The API did not return any tasks.");
+    if (batch.length < 6) {
+        for (const task of reusableTasks) {
+            if (batch.length === 6) break;
+            if (!batch.some(item => item.title === task.title)) batch.push(task);
         }
+    }
 
-        const importedTasks = sampleTasks.map((item, index) => ({
-            id: Date.now() + index,
-            title: item.title,
-            priority: "medium",
-            status: item.completed ? "done" : "todo"
-        }));
+    const importedTasks = batch.slice(0, 6).map((task, index) => ({
+        id: Date.now() + index,
+        title: task.title,
+        priority: task.priority,
+        status: index === 5 ? "done" : "todo"
+    }));
 
-        tasks.push(...importedTasks);
-        if (!saveTasks()) {
-            tasks.splice(tasks.length - importedTasks.length, importedTasks.length);
-            render();
-            throw new Error("Imported tasks could not be saved in browser storage.");
-        }
+    tasks.push(...importedTasks);
+
+    if (!saveTasks()) {
+        tasks.splice(tasks.length - importedTasks.length, importedTasks.length);
         render();
-
         importMessage.textContent =
-            `Successfully imported ${importedTasks.length} sample tasks.`;
+            "Unable to save the imported tasks in this browser.";
+        importMessage.className = "import-message is-error";
+    } else {
+        render();
+        importMessage.textContent =
+            `Imported 5 new To Do tasks and 1 completed task (${importedTasks.length} unique tasks).`;
         importMessage.className = "import-message is-success";
         taskAnnouncements.textContent =
-            `${importedTasks.length} sample tasks imported successfully.`;
-    } catch (error) {
-        console.error("Task import failed:", error);
-        importMessage.textContent =
-            "Unable to import sample tasks. Check your internet connection and try again.";
-        importMessage.className = "import-message is-error";
-    } finally {
-        isImporting = false;
-        importTasksButton.disabled = false;
-        importTasksButton.textContent = "↓ Import Sample Tasks";
+            `Imported ${importedTasks.length} unique realistic tasks: 5 To Do and 1 Done.`;
     }
+
+    importCursor = (importCursor + 6) % sampleTaskPool.length;
+    isImporting = false;
+    importTasksButton.disabled = false;
+    importTasksButton.textContent = "+ Import 6 Real Tasks";
 });
 
 render();

@@ -15,7 +15,7 @@ https://lglithika3-cpu.github.io/Kanban-Workspace/week%204/
 - Keyboard-friendly Move Back and Move Forward controls
 - Task persistence with `localStorage`
 - Live search and dynamic task counts
-- JSONPlaceholder sample-task import
+- Import six unique real-work tasks per click: five in To Do and one in Done
 - Done-task completion progress bar
 - Accessible labels, focus states, status announcements, and empty states
 - Responsive layout for desktop, tablet, and phone screens
@@ -58,8 +58,6 @@ week 4/
 - CSS3
 - Vanilla JavaScript
 - Web Storage API
-- Fetch API
-- JSONPlaceholder API
 
 ## Author
 

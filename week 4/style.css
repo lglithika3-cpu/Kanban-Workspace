@@ -580,7 +580,8 @@ main,
 .import-button {
     min-height: 44px;
     padding: 0 17px;
-    background: linear-gradient(135deg, #54243A, #78334F);
+    background: linear-gradient(135deg, #54243A, #923D5B);
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .import-message {
@@ -588,6 +589,26 @@ main,
     margin: 7px 0 12px;
     color: var(--text-muted);
     font-size: 12px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.import-message.is-loading {
+    color: #8A6229;
+}
+
+.import-message.is-success {
+    color: #2F755A;
+}
+
+.import-message.is-error {
+    color: #A83E55;
+}
+
+.import-button:disabled {
+    cursor: wait;
+    opacity: 0.72;
+    transform: none;
 }
 
 /* =========================================
@@ -716,6 +737,8 @@ main,
 }
 
 .task-card {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     min-width: 0;
     padding: 16px;
@@ -728,6 +751,22 @@ main,
     box-shadow: 0 4px 12px rgba(84, 36, 58, 0.045);
     cursor: grab;
     transition: transform 0.23s ease, box-shadow 0.23s ease, border-color 0.23s ease, opacity 0.2s ease;
+}
+
+.task-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: #D58AA2;
+}
+
+.doing-column .task-card::before {
+    background: #C3944C;
+}
+
+.done-column .task-card::before {
+    background: #39856A;
 }
 
 .task-card:hover {
