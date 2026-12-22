@@ -341,11 +341,44 @@ main,
 ========================================= */
 
 .section-heading {
-    margin: 0 0 15px;
+    min-height: 92px;
+    margin: 0 0 18px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 3px;
     color: var(--primary-dark);
     font-family: 'Nunito Sans', sans-serif;
-    font-size: 18px;
+}
+
+.section-heading h2 {
+    margin: 3px 0 3px;
+    color: var(--primary-dark);
+    font-size: 32px;
     font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.section-label {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 1.2px;
+}
+
+.task-summary {
+    margin: 0 2px 7px 0;
+    align-self: flex-end;
 }
 
 .board-header {
@@ -420,7 +453,7 @@ main,
 
 .task-form {
     width: 100%;
-    padding: 24px 25px;
+    padding: 22px 24px 24px;
     margin-bottom: 28px;
     border: 1px solid #E9D4DD;
     border-radius: var(--radius);
@@ -436,17 +469,31 @@ main,
 .form-heading {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 19px;
+    gap: 11px;
+    margin-bottom: 17px;
     color: var(--primary-dark);
     font-family: 'Nunito Sans', sans-serif;
-    font-size: 17px;
+}
+
+.form-heading h3 {
+    margin: 0;
+    font-size: 21px;
     font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+}
+
+.form-heading p {
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
 }
 
 .form-icon {
-    width: 39px;
-    height: 39px;
+    width: 42px;
+    height: 42px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -457,9 +504,10 @@ main,
 
 .form-controls {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 190px 145px;
+    grid-template-columns: minmax(280px, 1fr) 190px 160px;
     align-items: end;
-    gap: 15px;
+    column-gap: 14px;
+    row-gap: 10px;
 }
 
 .input-group {
@@ -473,7 +521,8 @@ main,
 .input-group label {
     color: var(--text);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+    line-height: 1.2;
 }
 
 .input-group input,
@@ -1071,6 +1120,23 @@ main,
     .main-content {
         width: calc(100% - 32px);
         padding-top: 22px;
+    }
+
+    .section-heading {
+        min-height: auto;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .task-summary {
+        margin: 0;
+        align-self: flex-start;
     }
 
     .welcome-section {
