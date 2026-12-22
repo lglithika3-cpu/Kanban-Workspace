@@ -42,7 +42,7 @@ The import button requests starter data from:
 
 `https://jsonplaceholder.typicode.com/todos?_limit=100`
 
-If the API is reachable, the app uses the successful response as starter data and adds the curated professional task names. If the API or internet connection is unavailable, the app automatically uses its built-in task pool. Importing is always de-duplicated against existing task titles and each batch contains 5 To Do tasks and 1 Done task.
+If the API is reachable, the app uses the successful response status data and adds the curated professional task names. If the API or internet connection is unavailable, the app automatically uses its built-in task pool. Importing is always de-duplicated against existing task titles and each batch contains 5 To Do tasks and 1 Done task.
 
 ## Week 4 Requirements Checklist
 

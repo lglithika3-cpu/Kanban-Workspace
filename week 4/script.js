@@ -511,6 +511,7 @@ importTasksButton.addEventListener("click", async function() {
     importMessage.className = "import-message is-loading";
 
     let apiImported = false;
+    let apiStatuses = [];
 
     try {
         const response = await fetch(
@@ -523,6 +524,15 @@ importTasksButton.addEventListener("click", async function() {
 
         const starterData = await response.json();
         apiImported = Array.isArray(starterData) && starterData.length > 0;
+
+        if (apiImported) {
+            const incompleteItems = starterData.filter(item => item.completed === false);
+            const completedItems = starterData.filter(item => item.completed === true);
+            apiStatuses = [
+                ...incompleteItems.slice(0, 5).map(() => "todo"),
+                completedItems.length > 0 ? "done" : "todo"
+            ];
+        }
     } catch (error) {
         console.warn("Starter API unavailable; using the built-in task pool.", error);
     }
@@ -569,11 +579,17 @@ importTasksButton.addEventListener("click", async function() {
         existingTitles.add(task.title.toLowerCase());
     });
 
+    if (apiStatuses.length < 6) {
+        apiStatuses = [
+            "todo", "todo", "todo", "todo", "todo", "done"
+        ];
+    }
+
     const importedTasks = selectedTasks.map((task, index) => ({
         id: Date.now() + index,
         title: task.title,
         priority: task.priority,
-        status: index === 5 ? "done" : "todo"
+        status: apiStatuses[index] || "todo"
     }));
 
     tasks.push(...importedTasks);
