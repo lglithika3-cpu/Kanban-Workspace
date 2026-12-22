@@ -1059,6 +1059,14 @@ main,
         padding: 12px 18px;
     }
 
+    .profile-info {
+        display: none;
+    }
+
+    .profile {
+        flex-shrink: 0;
+    }
+
     main,
     .main-content {
         width: calc(100% - 32px);

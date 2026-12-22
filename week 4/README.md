@@ -6,6 +6,12 @@ A polished, responsive Kanban task board built as Week 4 of the SkillMe Web Deve
 
 https://lglithika3-cpu.github.io/Kanban-Workspace/week%204/
 
+## Preview
+
+![TaskFlow Kanban board preview](./screenshot-desktop.png)
+
+![TaskFlow mobile preview](./screenshot-mobile.png)
+
 ## Features
 
 - Three-column Kanban workflow: To Do, In Progress, and Done

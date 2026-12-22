@@ -2,6 +2,13 @@ const STORAGE_KEY = "kanbanWorkspaceTasks";
 
 const defaultTasks = [];
 
+const statuses = ["todo", "doing", "done"];
+const statusNames = {
+    todo: "To Do",
+    doing: "In Progress",
+    done: "Done"
+};
+
 let tasks = loadTasks();
 let searchTerm = "";
 let priorityFilter = "all";
@@ -45,13 +52,6 @@ const sampleTaskPool = [
     { title: "Complete keyboard navigation test", priority: "medium" },
     { title: "Finish project deployment checklist", priority: "high" }
 ];
-
-const statuses = ["todo", "doing", "done"];
-const statusNames = {
-    todo: "To Do",
-    doing: "In Progress",
-    done: "Done"
-};
 
 const columns = {
     todo: document.getElementById("todoList"),
