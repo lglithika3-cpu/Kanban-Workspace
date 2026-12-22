@@ -34,7 +34,7 @@ https://lglithika3-cpu.github.io/Kanban-Workspace/week%204/
 3. Add tasks, drag cards between columns, or use the move buttons.
 4. Refresh the page to confirm that saved changes persist.
 5. Use the search field or priority dropdown to filter the board.
-6. Use the import button to add 5 To Do tasks and 1 Done task.
+6. Use the import button to add 6 starter tasks.
 
 ## Starter Task Import
 
@@ -42,7 +42,7 @@ The import button requests starter data from:
 
 `https://jsonplaceholder.typicode.com/todos?_limit=100`
 
-If the API is reachable, the app uses the successful response status data and adds the curated professional task names. If the API or internet connection is unavailable, the app automatically uses its built-in task pool. Importing is always de-duplicated against existing task titles and each batch contains 5 To Do tasks and 1 Done task.
+If the API is reachable, the app imports API task titles and maps them to the actual `completed` status, with an appropriate priority. If the API or internet connection is unavailable, the app uses its built-in professional task pool. Importing is always de-duplicated against existing titles and reports the actual imported status counts.
 
 ## Week 4 Requirements Checklist
 

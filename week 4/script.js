@@ -129,6 +129,21 @@ function saveTasks() {
     }
 }
 
+function generateTaskId() {
+    const highestId = tasks.reduce((highest, task) => {
+        const numericId = Number(task.id);
+        return Number.isFinite(numericId) ? Math.max(highest, numericId) : highest;
+    }, 0);
+
+    return highestId + 1;
+}
+
+function priorityFromIndex(index) {
+    if (index % 3 === 0) return "high";
+    if (index % 3 === 2) return "low";
+    return "medium";
+}
+
 function render() {
     Object.values(columns).forEach(column => column.replaceChildren());
 
@@ -299,8 +314,17 @@ function editTask(task) {
         return false;
     }
 
+    const previousTitle = task.title;
     task.title = trimmedTitle;
-    saveTasks();
+
+    if (!saveTasks()) {
+        task.title = previousTitle;
+        render();
+        taskAnnouncements.textContent =
+            "The task title could not be updated because the change was not saved.";
+        return false;
+    }
+
     taskAnnouncements.textContent = `Updated task: ${trimmedTitle}.`;
     return true;
 }
@@ -317,14 +341,22 @@ taskForm.addEventListener("submit", function(event) {
     }
 
     const newTask = {
-        id: Date.now(),
+        id: generateTaskId(),
         title,
         priority: taskPriority.value,
         status: "todo"
     };
 
     tasks.push(newTask);
-    saveTasks();
+
+    if (!saveTasks()) {
+        tasks.pop();
+        render();
+        taskAnnouncements.textContent =
+            "The task could not be added because the change was not saved.";
+        taskTitle.focus();
+        return;
+    }
 
     taskForm.reset();
     taskPriority.value = "medium";
@@ -511,7 +543,7 @@ importTasksButton.addEventListener("click", async function() {
     importMessage.className = "import-message is-loading";
 
     let apiImported = false;
-    let apiStatuses = [];
+    let apiTasks = [];
 
     try {
         const response = await fetch(
@@ -526,12 +558,18 @@ importTasksButton.addEventListener("click", async function() {
         apiImported = Array.isArray(starterData) && starterData.length > 0;
 
         if (apiImported) {
-            const incompleteItems = starterData.filter(item => item.completed === false);
-            const completedItems = starterData.filter(item => item.completed === true);
-            apiStatuses = [
-                ...incompleteItems.slice(0, 5).map(() => "todo"),
-                completedItems.length > 0 ? "done" : "todo"
-            ];
+            apiTasks = starterData
+                .filter(item =>
+                    item &&
+                    typeof item.title === "string" &&
+                    item.title.trim() &&
+                    typeof item.completed === "boolean"
+                )
+                .map((item, index) => ({
+                    title: item.title.trim(),
+                    priority: priorityFromIndex(index),
+                    status: item.completed ? "done" : "todo"
+                }));
         }
     } catch (error) {
         console.warn("Starter API unavailable; using the built-in task pool.", error);
@@ -541,25 +579,42 @@ importTasksButton.addEventListener("click", async function() {
         tasks.map(task => task.title.trim().toLowerCase())
     );
     const selectedTasks = [];
+    const sourceTasks = apiImported ? apiTasks : sampleTaskPool;
+
+    if (apiImported) {
+        const incompleteTasks = sourceTasks
+            .filter(task => task.status === "todo")
+            .filter(task => !existingTitles.has(task.title.trim().toLowerCase()))
+            .slice(0, 5);
+        const completedTasks = sourceTasks
+            .filter(task => task.status === "done")
+            .filter(task => !existingTitles.has(task.title.trim().toLowerCase()))
+            .slice(0, 1);
+
+        selectedTasks.push(...incompleteTasks, ...completedTasks);
+        selectedTasks.forEach(task => {
+            existingTitles.add(task.title.trim().toLowerCase());
+        });
+    }
 
     for (let offset = 0;
-        offset < sampleTaskPool.length && selectedTasks.length < 6;
+        offset < sourceTasks.length && selectedTasks.length < 6;
         offset++) {
-        const position = (importCursor + offset) % sampleTaskPool.length;
-        const candidate = sampleTaskPool[position];
-        const candidateTitle = candidate.title.toLowerCase();
+        const position = (importCursor + offset) % sourceTasks.length;
+        const candidate = sourceTasks[position];
+        const candidateTitle = candidate.title.trim().toLowerCase();
 
         if (!existingTitles.has(candidateTitle) &&
-            !selectedTasks.some(task => task.title.toLowerCase() === candidateTitle)) {
-            selectedTasks.push(candidate);
+            !selectedTasks.some(task => task.title.trim().toLowerCase() === candidateTitle)) {
+            selectedTasks.push({ ...candidate });
         }
     }
 
-    let suffix = 2;
+    let fallbackOffset = importCursor;
 
     while (selectedTasks.length < 6) {
-        const position = (importCursor + selectedTasks.length) % sampleTaskPool.length;
-        const baseTask = sampleTaskPool[position];
+        const baseTask = sampleTaskPool[fallbackOffset % sampleTaskPool.length];
+        let suffix = 2;
         let uniqueTitle = `${baseTask.title} (Set ${suffix})`;
 
         while (existingTitles.has(uniqueTitle.toLowerCase()) ||
@@ -570,26 +625,22 @@ importTasksButton.addEventListener("click", async function() {
 
         selectedTasks.push({
             title: uniqueTitle,
-            priority: baseTask.priority
+            priority: baseTask.priority,
+            status: selectedTasks.length === 5 ? "done" : "todo"
         });
-        suffix++;
+        fallbackOffset++;
     }
 
     selectedTasks.forEach(task => {
         existingTitles.add(task.title.toLowerCase());
     });
 
-    if (apiStatuses.length < 6) {
-        apiStatuses = [
-            "todo", "todo", "todo", "todo", "todo", "done"
-        ];
-    }
-
-    const importedTasks = selectedTasks.map((task, index) => ({
-        id: Date.now() + index,
+    let nextId = generateTaskId();
+    const importedTasks = selectedTasks.slice(0, 6).map(task => ({
+        id: nextId++,
         title: task.title,
         priority: task.priority,
-        status: apiStatuses[index] || "todo"
+        status: task.status
     }));
 
     tasks.push(...importedTasks);
@@ -602,19 +653,30 @@ importTasksButton.addEventListener("click", async function() {
         importMessage.className = "import-message is-error";
     } else {
         render();
+        const importedCounts = {
+            todo: importedTasks.filter(task => task.status === "todo").length,
+            doing: importedTasks.filter(task => task.status === "doing").length,
+            done: importedTasks.filter(task => task.status === "done").length
+        };
+        const countSummary = [
+            importedCounts.todo ? `${importedCounts.todo} To Do` : "",
+            importedCounts.doing ? `${importedCounts.doing} In Progress` : "",
+            importedCounts.done ? `${importedCounts.done} Done` : ""
+        ].filter(Boolean).join(", ");
+
         importMessage.textContent =
             apiImported
-                ? `Imported 5 new To Do tasks and 1 completed task (${importedTasks.length} unique tasks). Starter API connected.`
-                : `Imported 5 new To Do tasks and 1 completed task (${importedTasks.length} unique tasks). Built-in fallback used.`;
+                ? `Imported ${importedTasks.length} API tasks: ${countSummary}.`
+                : `Imported ${importedTasks.length} tasks from the built-in fallback: ${countSummary}.`;
         importMessage.className = "import-message is-success";
         taskAnnouncements.textContent =
-            `Imported ${importedTasks.length} unique realistic tasks: 5 To Do and 1 Done.`;
+            `Imported ${importedTasks.length} unique tasks: ${countSummary}.`;
     }
 
     importCursor = (importCursor + 6) % sampleTaskPool.length;
     isImporting = false;
     importTasksButton.disabled = false;
-    importTasksButton.textContent = "+ Import 6 Real Tasks";
+    importTasksButton.textContent = "Import 6 Tasks";
 });
 
 render();
