@@ -1,9 +1,5 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
 
-/* =========================================
-   1. DESIGN SYSTEM
-========================================= */
 
 :root {
     --primary: #923D5B;
@@ -34,10 +30,6 @@
     --radius: 16px;
     --radius-small: 10px;
 }
-
-/* =========================================
-   2. RESET AND GLOBAL
-========================================= */
 
 * {
     margin: 0;
@@ -84,10 +76,6 @@ select:focus-visible,
     background: var(--primary-light);
     color: var(--primary-dark);
 }
-
-/* =========================================
-   3. HEADER
-========================================= */
 
 .top-header {
     position: sticky;
@@ -176,20 +164,12 @@ select:focus-visible,
     font-size: 11px;
 }
 
-/* =========================================
-   4. MAIN CONTENT
-========================================= */
-
 main,
 .main-content {
     width: min(1380px, calc(100% - 64px));
     margin: 0 auto;
     padding: 32px 0 45px;
 }
-
-/* =========================================
-   5. WELCOME BANNER
-========================================= */
 
 .welcome-section {
     position: relative;
@@ -256,10 +236,6 @@ main,
     transform: translateY(-3px);
     background: rgba(255, 255, 255, 0.19);
 }
-
-/* =========================================
-   6. STATISTICS CARDS
-========================================= */
 
 .task-overview {
     width: 100%;
@@ -335,10 +311,6 @@ main,
     font-weight: 700;
     letter-spacing: 0;
 }
-
-/* =========================================
-   7. SECTION HEADINGS
-========================================= */
 
 .section-heading {
     min-height: 92px;
@@ -440,16 +412,6 @@ main,
     background: linear-gradient(90deg, #39856A, #64A68A);
     transition: width 0.35s ease;
 }
-
-.task-summary {
-    margin-top: 5px;
-    color: var(--text-muted);
-    font-size: 12px;
-}
-
-/* =========================================
-   8. ADD TASK FORM
-========================================= */
 
 .task-form {
     width: 100%;
@@ -554,10 +516,6 @@ main,
     box-shadow: 0 0 0 3px rgba(146, 61, 91, 0.1);
 }
 
-/* =========================================
-   9. PRIMARY BUTTONS
-========================================= */
-
 .add-button,
 .import-button {
     min-height: 46px;
@@ -588,10 +546,6 @@ main,
 .import-button:active {
     transform: scale(0.97);
 }
-
-/* =========================================
-   10. SEARCH AND IMPORT
-========================================= */
 
 .board-tools {
     display: flex;
@@ -688,10 +642,6 @@ main,
     transform: none;
 }
 
-/* =========================================
-   11. KANBAN BOARD
-========================================= */
-
 .kanban-board {
     width: 100%;
     display: grid;
@@ -736,10 +686,6 @@ main,
     background: #F8E6ED;
     box-shadow: inset 0 0 0 3px rgba(146, 61, 91, 0.07);
 }
-
-/* =========================================
-   12. COLUMN HEADINGS
-========================================= */
 
 .column-header {
     min-height: 43px;
@@ -798,10 +744,6 @@ main,
     color: var(--text-muted);
     font-size: 11px;
 }
-
-/* =========================================
-   13. TASK LIST AND CARDS
-========================================= */
 
 .task-list {
     width: 100%;
@@ -921,10 +863,6 @@ main,
     font-size: 10px;
 }
 
-/* =========================================
-   14. TASK ACTION BUTTONS
-========================================= */
-
 .task-actions {
     width: 100%;
     display: flex;
@@ -981,10 +919,6 @@ main,
     box-shadow: 0 3px 9px rgba(182, 78, 98, 0.12);
 }
 
-/* =========================================
-   15. EMPTY STATES
-========================================= */
-
 .empty-state {
     width: 100%;
     min-height: 120px;
@@ -1010,10 +944,6 @@ main,
     font-size: 23px;
 }
 
-/* =========================================
-   16. FOOTER
-========================================= */
-
 .footer {
     width: 100%;
     padding: 22px 10px;
@@ -1032,10 +962,6 @@ main,
     border-radius: 50%;
     background: var(--accent);
 }
-
-/* =========================================
-   17. ACCESSIBILITY
-========================================= */
 
 .skip-link {
     position: absolute;
@@ -1062,10 +988,6 @@ main,
     white-space: nowrap;
     border: 0;
 }
-
-/* =========================================
-   18. TABLET RESPONSIVENESS
-========================================= */
 
 @media (max-width: 1000px) {
     main,
@@ -1098,10 +1020,6 @@ main,
         gap: 11px;
     }
 }
-
-/* =========================================
-   19. MOBILE RESPONSIVENESS
-========================================= */
 
 @media (max-width: 700px) {
     .top-header {
@@ -1169,6 +1087,10 @@ main,
     }
 
     .overview-card h3 {
+        font-size: 11px;
+    }
+
+    .overview-card p {
         font-size: 25px;
     }
 
@@ -1237,10 +1159,6 @@ main,
     }
 }
 
-/* =========================================
-   20. SMALL MOBILE RESPONSIVENESS
-========================================= */
-
 @media (max-width: 375px) {
     .top-header {
         padding-inline: 12px;
@@ -1277,10 +1195,6 @@ main,
     }
 
     .overview-card p {
-        font-size: 10px;
-    }
-
-    .overview-card p {
         font-size: 22px;
     }
 
@@ -1297,10 +1211,6 @@ main,
         font-size: 9px;
     }
 }
-
-/* =========================================
-   21. REDUCED MOTION
-========================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
