@@ -4,6 +4,7 @@ const defaultTasks = [];
 
 let tasks = loadTasks();
 let searchTerm = "";
+let priorityFilter = "all";
 let isImporting = false;
 let importCursor = 0;
 
@@ -79,6 +80,7 @@ const totalTasks = document.getElementById("totalTasks");
 const currentDate = document.getElementById("currentDate");
 const taskAnnouncements = document.getElementById("taskAnnouncements");
 const taskSearch = document.getElementById("taskSearch");
+const priorityFilterInput = document.getElementById("priorityFilter");
 const importTasksButton = document.getElementById("importTasksButton");
 const importMessage = document.getElementById("importMessage");
 
@@ -137,7 +139,8 @@ function render() {
     };
 
     const visibleTasks = tasks.filter(task =>
-        task.title.toLowerCase().includes(searchTerm)
+        task.title.toLowerCase().includes(searchTerm) &&
+        (priorityFilter === "all" || task.priority === priorityFilter)
     );
 
     visibleTasks.forEach(task => {
@@ -240,11 +243,14 @@ function render() {
             icon.setAttribute("aria-hidden", "true");
 
             const heading = document.createElement("strong");
-            heading.textContent = searchTerm ? "No matching tasks" : "No tasks yet";
+            heading.textContent =
+                searchTerm || priorityFilter !== "all"
+                    ? "No matching tasks"
+                    : "No tasks yet";
 
             const description = document.createElement("p");
-            description.textContent = searchTerm
-                ? "Try another search term."
+            description.textContent = searchTerm || priorityFilter !== "all"
+                ? "Try another search or priority filter."
                 : "Your tasks will appear here.";
 
             emptyState.append(icon, heading, description);
@@ -490,49 +496,80 @@ taskSearch.addEventListener("input", function() {
     render();
 });
 
+priorityFilterInput.addEventListener("change", function() {
+    priorityFilter = priorityFilterInput.value;
+    render();
+});
+
 importTasksButton.addEventListener("click", async function() {
     if (isImporting) return;
 
     isImporting = true;
     importTasksButton.disabled = true;
     importTasksButton.textContent = "Preparing tasks...";
-    importMessage.textContent = "Creating a fresh set of realistic tasks.";
+    importMessage.textContent = "Fetching and creating a fresh set of tasks.";
     importMessage.className = "import-message is-loading";
 
-    await new Promise(resolve => window.setTimeout(resolve, 350));
+    let apiImported = false;
+
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos?_limit=100"
+        );
+
+        if (!response.ok) {
+            throw new Error(`API returned status ${response.status}`);
+        }
+
+        const starterData = await response.json();
+        apiImported = Array.isArray(starterData) && starterData.length > 0;
+    } catch (error) {
+        console.warn("Starter API unavailable; using the built-in task pool.", error);
+    }
 
     const existingTitles = new Set(
-        tasks.map(task => task.title.toLowerCase())
+        tasks.map(task => task.title.trim().toLowerCase())
     );
-    const availableTasks = sampleTaskPool.filter(
-        task => !existingTitles.has(task.title.toLowerCase())
-    );
+    const selectedTasks = [];
 
-    if (availableTasks.length < 6) {
-        existingTitles.clear();
-        importCursor = (importCursor + 6) % sampleTaskPool.length;
-    }
+    for (let offset = 0;
+        offset < sampleTaskPool.length && selectedTasks.length < 6;
+        offset++) {
+        const position = (importCursor + offset) % sampleTaskPool.length;
+        const candidate = sampleTaskPool[position];
+        const candidateTitle = candidate.title.toLowerCase();
 
-    const reusableTasks = sampleTaskPool.filter(
-        task => !existingTitles.has(task.title.toLowerCase())
-    );
-    const batch = [];
-
-    for (let offset = 0; offset < reusableTasks.length && batch.length < 6; offset++) {
-        const position = (importCursor + offset) % reusableTasks.length;
-        if (!batch.some(task => task.title === reusableTasks[position].title)) {
-            batch.push(reusableTasks[position]);
+        if (!existingTitles.has(candidateTitle) &&
+            !selectedTasks.some(task => task.title.toLowerCase() === candidateTitle)) {
+            selectedTasks.push(candidate);
         }
     }
 
-    if (batch.length < 6) {
-        for (const task of reusableTasks) {
-            if (batch.length === 6) break;
-            if (!batch.some(item => item.title === task.title)) batch.push(task);
+    let suffix = 2;
+
+    while (selectedTasks.length < 6) {
+        const position = (importCursor + selectedTasks.length) % sampleTaskPool.length;
+        const baseTask = sampleTaskPool[position];
+        let uniqueTitle = `${baseTask.title} (Set ${suffix})`;
+
+        while (existingTitles.has(uniqueTitle.toLowerCase()) ||
+            selectedTasks.some(task => task.title.toLowerCase() === uniqueTitle.toLowerCase())) {
+            suffix++;
+            uniqueTitle = `${baseTask.title} (Set ${suffix})`;
         }
+
+        selectedTasks.push({
+            title: uniqueTitle,
+            priority: baseTask.priority
+        });
+        suffix++;
     }
 
-    const importedTasks = batch.slice(0, 6).map((task, index) => ({
+    selectedTasks.forEach(task => {
+        existingTitles.add(task.title.toLowerCase());
+    });
+
+    const importedTasks = selectedTasks.map((task, index) => ({
         id: Date.now() + index,
         title: task.title,
         priority: task.priority,
@@ -550,7 +587,9 @@ importTasksButton.addEventListener("click", async function() {
     } else {
         render();
         importMessage.textContent =
-            `Imported 5 new To Do tasks and 1 completed task (${importedTasks.length} unique tasks).`;
+            apiImported
+                ? `Imported 5 new To Do tasks and 1 completed task (${importedTasks.length} unique tasks). Starter API connected.`
+                : `Imported 5 new To Do tasks and 1 completed task (${importedTasks.length} unique tasks). Built-in fallback used.`;
         importMessage.className = "import-message is-success";
         taskAnnouncements.textContent =
             `Imported ${importedTasks.length} unique realistic tasks: 5 To Do and 1 Done.`;

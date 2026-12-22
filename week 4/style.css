@@ -557,6 +557,34 @@ main,
     min-width: 180px;
 }
 
+.priority-filter-group {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.priority-filter-group label {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.priority-filter-group select {
+    width: 100%;
+    height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.priority-filter-group select:focus {
+    border-color: var(--primary);
+    outline: 3px solid rgba(146, 61, 91, 0.1);
+}
+
 .search-group input {
     width: 100%;
     height: 44px;
@@ -1090,6 +1118,10 @@ main,
     .search-group {
         width: 100%;
         min-width: 0;
+    }
+
+    .priority-filter-group {
+        width: 100%;
     }
 
     .import-button {
